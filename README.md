@@ -16,12 +16,12 @@ Mirror skill/rule/agent/command dari `~/.claude/` global. Markdown langsung — 
 ├── .gitignore
 ├── .gitleaks.toml    # config untuk secret-scan
 ├── rules/            # 9 markdown rules
-├── skills/           # 27 markdown skills
+├── skills/           # 53 markdown skills
 ├── agents/           # 9 agent definitions
 └── commands/         # 25 slash commands
 ```
 
-Lihat [NOTICE.md](NOTICE.md) untuk attribution dari [WorldFlowAI/everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code) (MIT).
+Lihat [NOTICE.md](NOTICE.md) untuk attribution dari [WorldFlowAI/everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code) (MIT) dan [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
 ## Profil
 
@@ -66,7 +66,23 @@ Full list di `skills/`. Highlight custom Fqih:
 | `dependency-audit` | pip-audit + npm audit + SBOM + license compliance. |
 | `sql-patterns` | Query optimization + per-engine (Postgres/BigQuery/ClickHouse/DuckDB). |
 
-Plus AI/ML standard: `rag-patterns`, `ml-deployment`, `agent-design`, `llm-engineering`, `eval-harness`, `ds-workflow`, `notebook-hygiene`. Plus fullstack: `fullstack-web`, `backend-patterns`, `frontend-patterns`, `coding-standards`, `docker-patterns`, `tdd-workflow`. Total **27 skills** (17 forked dari ECC + 10 custom Fqih).
+Plus AI/ML standard: `rag-patterns`, `ml-deployment`, `agent-design`, `llm-engineering`, `eval-harness`, `ds-workflow`, `notebook-hygiene`. Plus fullstack: `fullstack-web`, `backend-patterns`, `frontend-patterns`, `coding-standards`, `docker-patterns`, `tdd-workflow`.
+
+Engineering workflow suite (port dari [mattpocock/skills](https://github.com/mattpocock/skills), MIT) — alur utama develop app:
+
+| Skill | Fungsi |
+|---|---|
+| `skill-router` | Router: pilih skill mana untuk situasi mana (user-invoked). |
+| `setup-agent-skills` | Setup per-repo: issue tracker, triage labels, domain docs. Run sekali. |
+| `grill-with-docs` | Gate ide: interview kritis + cek docs sebelum tulis spec. |
+| `to-spec` / `to-tickets` / `to-questionnaire` | Ide → spec → tickets issue tracker → questionnaire. |
+| `implement` | Eksekusi ticket: loop tdd + review. |
+| `triage` / `wayfinder` | On-ramp: triage issue backlog; explore codebase asing. |
+| `grilling` / `grill-me` / `research` / `prototype` / `handoff` / `teach` | Primitives. |
+| `diagnosing-bugs` / `wizard` / `wait-what` / `resolving-merge-conflicts` | Debug & incident: bug diagnosis, setup wizard, "what happened??", merge conflict. |
+| `domain-modeling` / `codebase-design` / `improve-codebase-architecture` / `writing-for-agents` | Design & docs. |
+
+Total **53 skills** (forked ECC + custom Fqih + 23 ported dari mattpocock/skills). `tdd` dan `code-review` dari sumber tidak di-port — sudah ada `tdd-workflow` + `/tdd` + `/code-review`.
 
 ## Rules + agents + commands
 
@@ -245,7 +261,7 @@ Skill `secret-scan` aktif di atomic push. Hard block `.env`/token di staged file
 ```
 ~/.claude/
 ├── rules/          # 9 markdown rules
-├── skills/         # 27 markdown skills
+├── skills/         # 53 markdown skills
 ├── agents/         # 9 agent definitions
 ├── commands/       # 25 slash commands
 ├── hooks/          # pre-commit.sh + pre-push.sh
@@ -264,11 +280,12 @@ Skill `secret-scan` aktif di atomic push. Hard block `.env`/token di staged file
 
 ## License
 
-MIT. Base content dari [WorldFlowAI/everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code) (MIT).
+MIT. Base content dari [WorldFlowAI/everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code) (MIT). Engineering suite di-port dari [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
 ## Credits
 
 - [WorldFlowAI/everything-claude-code](https://github.com/WorldFlowAI/everything-claude-code) — base skills/rules/agents/commands
+- [mattpocock/skills](https://github.com/mattpocock/skills) — engineering + productivity skill suite (23 skills di-port)
 - [datalayer/jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server) — Jupyter MCP
 - [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) — secret scanner
 - [mlflow/mlflow](https://github.com/mlflow/mlflow) — experiment tracking
