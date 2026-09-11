@@ -34,6 +34,20 @@ Source: https://github.com/WorldFlowAI/everything-claude-code
 `commands/`:
 - build-fix.md, checkpoint.md, code-review.md, e2e.md, eval.md, learn.md, orchestrate.md, plan.md, refactor-clean.md, setup-pm.md, tdd.md, test-coverage.md, update-codemaps.md, update-docs.md, verify.md
 
+## Ported content (MIT)
+
+Skill engineering/productivity di bawah ini di-port dari [mattpocock/skills](https://github.com/mattpocock/skills) ("Skills for Real Engineers", Copyright Matt Pocock, MIT License).
+
+Source: https://github.com/mattpocock/skills
+
+`skills/` (23 skill):
+- codebase-design/, diagnosing-bugs/, domain-modeling/, grilling/, grill-me/, grill-with-docs/, handoff/, implement/, improve-codebase-architecture/, prototype/, research/, resolving-merge-conflicts/, setup-agent-skills/, skill-router/, teach/, to-questionnaire/, to-spec/, to-tickets/, triage/, wait-what/, wayfinder/, wizard/, writing-for-agents/
+
+Adaptasi saat port:
+
+- `setup-matt-pocock-skills` di-rename jadi `setup-agent-skills`; `ask-matt` di-rename jadi `skill-router`. Cross-reference antar skill ikut diperbaiki.
+- `tdd` dan `code-review` dari sumber TIDAK di-port — sudah tertutup oleh skill `tdd-workflow` (fork ECC) dan command `/tdd` + `/code-review` di repo ini.
+
 ## Modifications
 
 Konten forked mungkin telah dimodifikasi untuk integrasi dengan custom skill (`atomic-github-push`, `secret-scan`) dan preferensi pribadi. Perubahan terdokumentasi di git history via commit messages.
