@@ -1,0 +1,17 @@
+{
+  "safety-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.mycc-setup/agy/hooks/pre-tool-check.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
